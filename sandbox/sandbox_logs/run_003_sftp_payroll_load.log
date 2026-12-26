@@ -1,0 +1,50 @@
+2026-12-26T03:16:00.000Z [INFO] tidal-agent: Dispatching job JOB_SFTP_PAYROLL_LOAD run_id=RUN_003 host=fin-sftp-01.prod.internal user=sftp_svc
+2026-12-26T03:16:01.000Z [INFO] tidal-agent: Script path ./sandbox/mock_scripts/sftp_payroll_load.sh
+2026-12-26T03:16:02.000Z [WARN] tidal-agent: Forced dispatch window reached after SLA grace period; attempting direct file check
+2026-12-26T03:16:03.000Z [INFO] sftp_load: Target file /inbound/sftp/payroll_20261226.csv
+2026-12-26T03:16:04.000Z [INFO] sftp_load: Checking mount health for /inbound/sftp (NFSv4.1 rw, sync)
+2026-12-26T03:16:05.000Z [INFO] sftp_load: Mount /inbound/sftp is online (free_space=412GB)
+2026-12-26T03:16:06.000Z [INFO] sftp_load: Checking vendor transfer daemon status (sshd-sftp-payroll)
+2026-12-26T03:16:07.000Z [INFO] sftp_load: Vendor daemon active; last inbound upload timestamp=2026-12-25T03:14:09Z
+2026-12-26T03:16:17.000Z [WARN] sftp_load: Retry 01/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:16:27.000Z [WARN] sftp_load: Retry 02/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:16:37.000Z [WARN] sftp_load: Retry 03/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:16:47.000Z [WARN] sftp_load: Retry 04/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:16:57.000Z [WARN] sftp_load: Retry 05/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:07.000Z [WARN] sftp_load: Retry 06/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:17.000Z [WARN] sftp_load: Retry 07/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:27.000Z [WARN] sftp_load: Retry 08/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:37.000Z [WARN] sftp_load: Retry 09/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:47.000Z [WARN] sftp_load: Retry 10/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:17:57.000Z [WARN] sftp_load: Retry 11/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:07.000Z [WARN] sftp_load: Retry 12/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:17.000Z [WARN] sftp_load: Retry 13/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:27.000Z [WARN] sftp_load: Retry 14/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:37.000Z [WARN] sftp_load: Retry 15/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:47.000Z [WARN] sftp_load: Retry 16/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:18:57.000Z [WARN] sftp_load: Retry 17/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:07.000Z [WARN] sftp_load: Retry 18/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:17.000Z [WARN] sftp_load: Retry 19/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:27.000Z [WARN] sftp_load: Retry 20/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:37.000Z [WARN] sftp_load: Retry 21/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:47.000Z [WARN] sftp_load: Retry 22/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:19:57.000Z [WARN] sftp_load: Retry 23/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:07.000Z [WARN] sftp_load: Retry 24/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:17.000Z [WARN] sftp_load: Retry 25/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:27.000Z [WARN] sftp_load: Retry 26/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:37.000Z [WARN] sftp_load: Retry 27/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:47.000Z [WARN] sftp_load: Retry 28/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:20:57.000Z [WARN] sftp_load: Retry 29/29 checking /inbound/sftp/payroll_20261226.csv -> not present
+2026-12-26T03:21:10.000Z [INFO] sftp_load: Listing recent files in /inbound/sftp/:
+2026-12-26T03:21:10.000Z [INFO] sftp_load:   -rw-r----- 1 sftp_svc payroll 1842119 Dec 24 03:12 payroll_20261224.csv
+2026-12-26T03:21:10.000Z [INFO] sftp_load:   -rw-r----- 1 sftp_svc payroll 1849004 Dec 25 03:14 payroll_20261225.csv
+2026-12-26T03:21:11.000Z [INFO] sftp_load: Expected checksum sidecar /inbound/sftp/payroll_20261226.csv.sha256 also absent
+2026-12-26T03:21:12.000Z [ERROR] stderr: FileNotFoundError: /inbound/sftp/payroll_20261226.csv not found
+2026-12-26T03:21:13.000Z [ERROR] sftp_load: Maximum wait/retry threshold exceeded for inbound payroll drop
+2026-12-26T03:21:14.000Z [ERROR] sftp_load: Aborting payroll ETL load to avoid reprocessing stale 2026-12-25 file
+2026-12-26T03:21:15.000Z [INFO] sftp_load: Notifying payroll-ops monitoring hook
+2026-12-26T03:21:16.000Z [INFO] sftp_load: Staging table payroll_inbound left untouched (0 rows modified)
+2026-12-26T03:21:17.000Z [INFO] tidal-agent: SLA window 04:00:00 UTC breached
+2026-12-26T03:21:18.000Z [INFO] tidal-agent: Raising event trigger JOB_MISSED_SLA severity=P2
+2026-12-26T03:21:19.000Z [ERROR] tidal-agent: Command failed with exit_code=127
+2026-12-26T03:21:20.000Z [INFO] tidal-agent: Job JOB_SFTP_PAYROLL_LOAD run_id=RUN_003 exited with exit_code=127 status=TIMED_OUT

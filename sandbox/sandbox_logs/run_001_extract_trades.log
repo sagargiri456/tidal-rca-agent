@@ -1,0 +1,50 @@
+2026-12-26T01:00:00.000Z [INFO] tidal-agent: Dispatching job JOB_EXTRACT_TRADES run_id=RUN_001_UP host=fin-etl-01.prod.internal user=etl_svc
+2026-12-26T01:00:01.000Z [INFO] tidal-agent: Script path ./sandbox/mock_scripts/extract_trades.sh
+2026-12-26T01:00:02.000Z [INFO] extract_trades: Loaded config profile=prod-nightly
+2026-12-26T01:00:03.000Z [INFO] extract_trades: trade_date=2026-12-26 window_utc=[2026-12-25T00:00:00Z, 2026-12-26T00:00:00Z)
+2026-12-26T01:00:04.000Z [INFO] extract_trades: Connecting to upstream trading replica db-trades-ro.prod.internal:5432
+2026-12-26T01:00:05.000Z [INFO] extract_trades: Connection established (TLSv1.3, read_only=true)
+2026-12-26T01:00:06.000Z [INFO] extract_trades: Querying partition trades_20261226 for desk_group=ALL
+2026-12-26T01:00:08.000Z [INFO] extract_trades: Scanned shard 01/30 (DESK_01) -> matched_rows=0 elapsed_ms=43
+2026-12-26T01:00:10.000Z [INFO] extract_trades: Scanned shard 02/30 (DESK_02) -> matched_rows=0 elapsed_ms=44
+2026-12-26T01:00:12.000Z [INFO] extract_trades: Scanned shard 03/30 (DESK_03) -> matched_rows=0 elapsed_ms=45
+2026-12-26T01:00:14.000Z [INFO] extract_trades: Scanned shard 04/30 (DESK_04) -> matched_rows=0 elapsed_ms=46
+2026-12-26T01:00:16.000Z [INFO] extract_trades: Scanned shard 05/30 (DESK_05) -> matched_rows=0 elapsed_ms=47
+2026-12-26T01:00:18.000Z [INFO] extract_trades: Scanned shard 06/30 (DESK_06) -> matched_rows=0 elapsed_ms=48
+2026-12-26T01:00:20.000Z [INFO] extract_trades: Scanned shard 07/30 (DESK_07) -> matched_rows=0 elapsed_ms=49
+2026-12-26T01:00:22.000Z [INFO] extract_trades: Scanned shard 08/30 (DESK_08) -> matched_rows=0 elapsed_ms=50
+2026-12-26T01:00:24.000Z [INFO] extract_trades: Scanned shard 09/30 (DESK_09) -> matched_rows=0 elapsed_ms=51
+2026-12-26T01:00:26.000Z [INFO] extract_trades: Scanned shard 10/30 (DESK_10) -> matched_rows=0 elapsed_ms=52
+2026-12-26T01:00:28.000Z [INFO] extract_trades: Scanned shard 11/30 (DESK_11) -> matched_rows=0 elapsed_ms=53
+2026-12-26T01:00:30.000Z [INFO] extract_trades: Scanned shard 12/30 (DESK_12) -> matched_rows=0 elapsed_ms=54
+2026-12-26T01:00:32.000Z [INFO] extract_trades: Scanned shard 13/30 (DESK_13) -> matched_rows=0 elapsed_ms=55
+2026-12-26T01:00:34.000Z [INFO] extract_trades: Scanned shard 14/30 (DESK_14) -> matched_rows=0 elapsed_ms=56
+2026-12-26T01:00:36.000Z [INFO] extract_trades: Scanned shard 15/30 (DESK_15) -> matched_rows=0 elapsed_ms=57
+2026-12-26T01:00:38.000Z [INFO] extract_trades: Scanned shard 16/30 (DESK_16) -> matched_rows=0 elapsed_ms=58
+2026-12-26T01:00:40.000Z [INFO] extract_trades: Scanned shard 17/30 (DESK_17) -> matched_rows=0 elapsed_ms=59
+2026-12-26T01:00:42.000Z [INFO] extract_trades: Scanned shard 18/30 (DESK_18) -> matched_rows=0 elapsed_ms=60
+2026-12-26T01:00:44.000Z [INFO] extract_trades: Scanned shard 19/30 (DESK_19) -> matched_rows=0 elapsed_ms=61
+2026-12-26T01:00:46.000Z [INFO] extract_trades: Scanned shard 20/30 (DESK_20) -> matched_rows=0 elapsed_ms=62
+2026-12-26T01:00:48.000Z [INFO] extract_trades: Scanned shard 21/30 (DESK_21) -> matched_rows=0 elapsed_ms=63
+2026-12-26T01:00:50.000Z [INFO] extract_trades: Scanned shard 22/30 (DESK_22) -> matched_rows=0 elapsed_ms=64
+2026-12-26T01:00:52.000Z [INFO] extract_trades: Scanned shard 23/30 (DESK_23) -> matched_rows=0 elapsed_ms=65
+2026-12-26T01:00:54.000Z [INFO] extract_trades: Scanned shard 24/30 (DESK_24) -> matched_rows=0 elapsed_ms=66
+2026-12-26T01:00:56.000Z [INFO] extract_trades: Scanned shard 25/30 (DESK_25) -> matched_rows=0 elapsed_ms=67
+2026-12-26T01:00:58.000Z [INFO] extract_trades: Scanned shard 26/30 (DESK_26) -> matched_rows=0 elapsed_ms=68
+2026-12-26T01:01:00.000Z [INFO] extract_trades: Scanned shard 27/30 (DESK_27) -> matched_rows=0 elapsed_ms=69
+2026-12-26T01:01:02.000Z [INFO] extract_trades: Scanned shard 28/30 (DESK_28) -> matched_rows=0 elapsed_ms=70
+2026-12-26T01:01:04.000Z [INFO] extract_trades: Scanned shard 29/30 (DESK_29) -> matched_rows=0 elapsed_ms=71
+2026-12-26T01:01:06.000Z [INFO] extract_trades: Scanned shard 30/30 (DESK_30) -> matched_rows=0 elapsed_ms=72
+2026-12-26T01:01:08.000Z [INFO] extract_trades: Truncating staging table source_trades_staging for trade_date=2026-12-26
+2026-12-26T01:01:10.000Z [INFO] extract_trades: Bulk copy initiated (batch_size=5000)
+2026-12-26T01:01:12.000Z [INFO] extract_trades: Extracted 0 rows from upstream feed into source_trades_staging
+2026-12-26T01:01:13.000Z [INFO] extract_trades: Row-count validation threshold check skipped (strict_mode=false)
+2026-12-26T01:01:14.000Z [WARN] extract_trades: Empty extract payload written for trade_date=2026-12-26 (0 rows)
+2026-12-26T01:01:15.000Z [INFO] extract_trades: Emitting staging watermark marker /var/run/tidal/trades_20261226.done
+2026-12-26T01:01:16.000Z [INFO] extract_trades: Closing source and staging DB sessions
+2026-12-26T01:01:17.000Z [INFO] extract_trades: Staging statistics ANALYZE completed
+2026-12-26T01:01:18.000Z [INFO] extract_trades: Summary: desks_scanned=30 rows_extracted=0 errors=0
+2026-12-26T01:01:19.000Z [INFO] tidal-agent: Uploading execution metrics to Tidal master
+2026-12-26T01:01:20.000Z [INFO] tidal-agent: stdout flushed (bytes=3912)
+2026-12-26T01:01:21.000Z [INFO] tidal-agent: stderr flushed (bytes=0)
+2026-12-26T01:01:22.000Z [INFO] tidal-agent: Job JOB_EXTRACT_TRADES run_id=RUN_001_UP exited with exit_code=0 status=COMPLETED_NORMALLY

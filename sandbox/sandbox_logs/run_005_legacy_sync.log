@@ -1,0 +1,5 @@
+2026-12-26T04:00:00.000Z [INFO] tidal-agent: Dispatching job JOB_LEGACY_SYNC run_id=RUN_005 host=fin-legacy-01.prod.internal
+2026-12-26T04:00:01.000Z [INFO] legacy_sync: Starting /opt/legacy/bin/mf_bridge_sync --mode=nightly
+2026-12-26T04:00:12.000Z [WARN] legacy_sync: Partial stream buffer flush detected
+2026-12-26T04:00:14.000Z [ERROR] stderr: Unexpected termination
+2026-12-26T04:00:14.000Z [ERROR] tidal-agent: Job JOB_LEGACY_SYNC exited with exit_code=1 (log stream truncated)

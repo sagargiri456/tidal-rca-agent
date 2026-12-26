@@ -1,0 +1,5 @@
+2026-12-25T01:00:00.000Z [INFO] tidal-agent: Starting job JOB_EXTRACT_TRADES (baseline template)
+2026-12-25T01:00:02.000Z [INFO] runner: Environment validated, DB connectivity healthy
+2026-12-25T01:00:15.000Z [INFO] runner: Processing nightly partition 2026-12-25
+2026-12-25T01:00:42.000Z [INFO] runner: Processed 14820 records cleanly (0 errors, 0 retries)
+2026-12-25T01:00:45.000Z [INFO] tidal-agent: Job JOB_EXTRACT_TRADES finished with exit_code=0 (COMPLETED_NORMALLY)

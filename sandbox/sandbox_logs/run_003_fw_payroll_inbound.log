@@ -1,0 +1,42 @@
+2026-12-26T03:00:00.000Z [INFO] tidal-agent: Dispatching file watcher JOB_FW_PAYROLL_INBOUND run_id=RUN_003_FW host=fin-sftp-01.prod.internal
+2026-12-26T03:00:01.000Z [INFO] file_watcher: Watching pattern /inbound/sftp/payroll_*.csv (expected=/inbound/sftp/payroll_20261226.csv)
+2026-12-26T03:00:02.000Z [INFO] file_watcher: Poll interval=30s max_wait=900s
+2026-12-26T03:00:25.000Z [INFO] file_watcher: Poll 01/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:00:50.000Z [INFO] file_watcher: Poll 02/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:01:15.000Z [INFO] file_watcher: Poll 03/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:01:40.000Z [INFO] file_watcher: Poll 04/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:02:05.000Z [INFO] file_watcher: Poll 05/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:02:30.000Z [INFO] file_watcher: Poll 06/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:02:55.000Z [INFO] file_watcher: Poll 07/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:03:20.000Z [INFO] file_watcher: Poll 08/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:03:45.000Z [INFO] file_watcher: Poll 09/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:04:10.000Z [INFO] file_watcher: Poll 10/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:04:35.000Z [INFO] file_watcher: Poll 11/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:05:00.000Z [INFO] file_watcher: Poll 12/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:05:25.000Z [INFO] file_watcher: Poll 13/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:05:50.000Z [INFO] file_watcher: Poll 14/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:06:15.000Z [INFO] file_watcher: Poll 15/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:06:40.000Z [INFO] file_watcher: Poll 16/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:07:05.000Z [INFO] file_watcher: Poll 17/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:07:30.000Z [INFO] file_watcher: Poll 18/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:07:55.000Z [INFO] file_watcher: Poll 19/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:08:20.000Z [INFO] file_watcher: Poll 20/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:08:45.000Z [INFO] file_watcher: Poll 21/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:09:10.000Z [INFO] file_watcher: Poll 22/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:09:35.000Z [INFO] file_watcher: Poll 23/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:10:00.000Z [INFO] file_watcher: Poll 24/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:10:25.000Z [INFO] file_watcher: Poll 25/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:10:50.000Z [INFO] file_watcher: Poll 26/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:11:15.000Z [INFO] file_watcher: Poll 27/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:11:40.000Z [INFO] file_watcher: Poll 28/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:12:05.000Z [INFO] file_watcher: Poll 29/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:12:30.000Z [INFO] file_watcher: Poll 30/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:12:55.000Z [INFO] file_watcher: Poll 31/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:13:20.000Z [INFO] file_watcher: Poll 32/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:13:45.000Z [INFO] file_watcher: Poll 33/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:14:10.000Z [INFO] file_watcher: Poll 34/34 dir=/inbound/sftp/ matches=0
+2026-12-26T03:14:55.000Z [WARN] file_watcher: Approaching max_wait deadline (5s remaining)
+2026-12-26T03:15:00.000Z [ERROR] file_watcher: Timed out waiting for /inbound/sftp/payroll_20261226.csv after 900s
+2026-12-26T03:15:01.000Z [INFO] file_watcher: Directory listing of /inbound/sftp/ contains only payroll_20261225.csv
+2026-12-26T03:15:02.000Z [INFO] tidal-agent: Raising event trigger JOB_MISSED_SLA severity=P2
+2026-12-26T03:15:03.000Z [INFO] tidal-agent: Job JOB_FW_PAYROLL_INBOUND run_id=RUN_003_FW exited with exit_code=124 status=TIMED_OUT

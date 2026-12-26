@@ -1,0 +1,45 @@
+2026-12-26T02:00:00.000Z [INFO] tidal-agent: Dispatching job JOB_RECON_ADJUST run_id=RUN_002_PEER host=fin-db-app-02.prod.internal user=recon_svc
+2026-12-26T02:00:02.000Z [INFO] recon_adjust: Connected to pg-fin-primary.prod.internal:5432 pid=51304
+2026-12-26T02:00:04.000Z [INFO] recon_adjust: Starting reconciliation sweep on ledger_entries (descending account_id)
+2026-12-26T02:00:06.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8985 rows=12
+2026-12-26T02:00:08.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8970 rows=12
+2026-12-26T02:00:10.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8955 rows=12
+2026-12-26T02:00:12.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8940 rows=12
+2026-12-26T02:00:14.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8925 rows=12
+2026-12-26T02:00:16.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8910 rows=12
+2026-12-26T02:00:18.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8895 rows=12
+2026-12-26T02:00:20.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8880 rows=12
+2026-12-26T02:00:22.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8865 rows=12
+2026-12-26T02:00:24.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8850 rows=12
+2026-12-26T02:00:26.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8835 rows=12
+2026-12-26T02:00:28.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8820 rows=12
+2026-12-26T02:00:30.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8805 rows=12
+2026-12-26T02:00:32.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8790 rows=12
+2026-12-26T02:00:34.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8775 rows=12
+2026-12-26T02:00:36.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8760 rows=12
+2026-12-26T02:00:38.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8745 rows=12
+2026-12-26T02:00:40.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8730 rows=12
+2026-12-26T02:00:42.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8715 rows=12
+2026-12-26T02:00:44.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8700 rows=12
+2026-12-26T02:00:46.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8685 rows=12
+2026-12-26T02:00:48.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8670 rows=12
+2026-12-26T02:00:50.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8655 rows=12
+2026-12-26T02:00:52.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8640 rows=12
+2026-12-26T02:00:54.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8625 rows=12
+2026-12-26T02:00:56.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8610 rows=12
+2026-12-26T02:00:58.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8595 rows=12
+2026-12-26T02:01:00.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8580 rows=12
+2026-12-26T02:01:02.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8565 rows=12
+2026-12-26T02:01:04.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8550 rows=12
+2026-12-26T02:01:06.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8535 rows=12
+2026-12-26T02:01:08.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8520 rows=12
+2026-12-26T02:01:10.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8505 rows=12
+2026-12-26T02:01:12.000Z [INFO] recon_adjust: Updated recon_flag='VERIFIED' for account_id=8490 rows=12
+2026-12-26T02:01:16.000Z [WARN] recon_adjust: Lock wait detected on table ledger_entries (waited 18s against pid=51288)
+2026-12-26T02:01:20.000Z [INFO] recon_adjust: Contending transaction pid=51288 aborted by PostgreSQL deadlock detector
+2026-12-26T02:01:22.000Z [INFO] recon_adjust: Lock acquired; resuming final account batch
+2026-12-26T02:01:26.000Z [INFO] recon_adjust: Committed 408 reconciliation adjustments on ledger_entries
+2026-12-26T02:01:28.000Z [INFO] recon_adjust: Closing session pid=51304
+2026-12-26T02:01:30.000Z [INFO] recon_adjust: Summary: adjusted_rows=408 retries=0 errors=0
+2026-12-26T02:01:31.000Z [INFO] tidal-agent: Job JOB_RECON_ADJUST run_id=RUN_002_PEER exited with exit_code=0 status=COMPLETED_NORMALLY
+2026-12-26T02:01:32.000Z [INFO] tidal-agent: Log stream finalized

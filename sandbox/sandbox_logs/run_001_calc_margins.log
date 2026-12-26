@@ -1,0 +1,60 @@
+2026-12-26T01:05:00.000Z [INFO] tidal-agent: Dispatching job JOB_CALC_MARGINS run_id=RUN_001 host=fin-etl-02.prod.internal user=etl_svc
+2026-12-26T01:05:01.000Z [INFO] tidal-agent: Upstream dependency JOB_EXTRACT_TRADES=COMPLETED_NORMALLY satisfied
+2026-12-26T01:05:02.000Z [INFO] tidal-agent: Launching ./sandbox/mock_scripts/calc_margins.sql via fin-sql-runner v4.8
+2026-12-26T01:05:03.000Z [INFO] calc_margins: Loading database connection properties from /etc/tidal/fin_etl.conf
+2026-12-26T01:05:04.000Z [DEBUG] calc_margins: Connecting using jdbc:postgresql://db-fin-prod.internal:5432/trading?user=etl_svc&password=FakePiiTestPass#2026!
+2026-12-26T01:05:05.000Z [INFO] calc_margins: Connection pool initialized (min=2, max=8, sslmode=require)
+2026-12-26T01:05:06.000Z [INFO] calc_margins: Acquired session pid=48219 application_name=tidal_calc_margins
+2026-12-26T01:05:07.000Z [INFO] calc_margins: Batch parameters: trade_date=2026-12-26 base_ccy=USD model_version=2.4.1
+2026-12-26T01:05:08.000Z [INFO] calc_margins: Loading risk factor matrix for 2026-12-26
+2026-12-26T01:05:09.000Z [INFO] calc_margins: Risk factor matrix loaded (factors=184)
+2026-12-26T01:05:10.000Z [INFO] calc_margins: Checking staging table source_trades_staging
+2026-12-26T01:05:12.000Z [INFO] calc_margins: Querying aggregate notional and total_volume across desks
+2026-12-26T01:05:13.000Z [INFO] calc_margins: Evaluating desk bucket 01/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:14.000Z [INFO] calc_margins: Evaluating desk bucket 02/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:15.000Z [INFO] calc_margins: Evaluating desk bucket 03/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:16.000Z [INFO] calc_margins: Evaluating desk bucket 04/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:17.000Z [INFO] calc_margins: Evaluating desk bucket 05/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:18.000Z [INFO] calc_margins: Evaluating desk bucket 06/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:19.000Z [INFO] calc_margins: Evaluating desk bucket 07/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:20.000Z [INFO] calc_margins: Evaluating desk bucket 08/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:21.000Z [INFO] calc_margins: Evaluating desk bucket 09/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:22.000Z [INFO] calc_margins: Evaluating desk bucket 10/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:23.000Z [INFO] calc_margins: Evaluating desk bucket 11/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:24.000Z [INFO] calc_margins: Evaluating desk bucket 12/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:25.000Z [INFO] calc_margins: Evaluating desk bucket 13/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:26.000Z [INFO] calc_margins: Evaluating desk bucket 14/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:27.000Z [INFO] calc_margins: Evaluating desk bucket 15/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:28.000Z [INFO] calc_margins: Evaluating desk bucket 16/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:29.000Z [INFO] calc_margins: Evaluating desk bucket 17/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:30.000Z [INFO] calc_margins: Evaluating desk bucket 18/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:31.000Z [INFO] calc_margins: Evaluating desk bucket 19/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:32.000Z [INFO] calc_margins: Evaluating desk bucket 20/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:33.000Z [INFO] calc_margins: Evaluating desk bucket 21/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:34.000Z [INFO] calc_margins: Evaluating desk bucket 22/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:35.000Z [INFO] calc_margins: Evaluating desk bucket 23/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:36.000Z [INFO] calc_margins: Evaluating desk bucket 24/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:37.000Z [INFO] calc_margins: Evaluating desk bucket 25/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:38.000Z [INFO] calc_margins: Evaluating desk bucket 26/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:39.000Z [INFO] calc_margins: Evaluating desk bucket 27/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:40.000Z [INFO] calc_margins: Evaluating desk bucket 28/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:41.000Z [INFO] calc_margins: Evaluating desk bucket 29/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:42.000Z [INFO] calc_margins: Evaluating desk bucket 30/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:43.000Z [INFO] calc_margins: Evaluating desk bucket 31/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:44.000Z [INFO] calc_margins: Evaluating desk bucket 32/32 -> staged_rows=0 gross_pnl=0.00 volume=0
+2026-12-26T01:05:45.000Z [INFO] calc_margins: Aggregation complete: desk_buckets=32 total_rows=0 total_volume=0
+2026-12-26T01:05:46.000Z [WARN] calc_margins: total_volume is 0; proceeding with portfolio weighted margin formula
+2026-12-26T01:05:47.000Z [INFO] calc_margins: Executing compute_weighted_margin(gross_pnl=0.00, total_volume=0)
+2026-12-26T01:05:48.000Z [ERROR] calc_margins: Unhandled exception during margin computation
+2026-12-26T01:05:48.000Z [ERROR] stderr: Traceback (most recent call last):
+2026-12-26T01:05:48.000Z [ERROR] stderr:   File "/opt/fin_etl/calc_margins.py", line 142, in run_margin_batch
+2026-12-26T01:05:48.000Z [ERROR] stderr:     weighted_margin = compute_weighted_margin(agg.gross_pnl, agg.total_volume)
+2026-12-26T01:05:48.000Z [ERROR] stderr:   File "/opt/fin_etl/calc_margins.py", line 89, in compute_weighted_margin
+2026-12-26T01:05:48.000Z [ERROR] stderr:     return gross_pnl / total_volume
+2026-12-26T01:05:48.000Z [ERROR] stderr: ZeroDivisionError: division by zero (total_volume=0)
+2026-12-26T01:05:49.000Z [ERROR] calc_margins: Rolling back transaction pid=48219
+2026-12-26T01:05:50.000Z [INFO] calc_margins: Rollback complete; 0 rows committed to margin_results
+2026-12-26T01:05:51.000Z [INFO] calc_margins: Closing JDBC connection pool
+2026-12-26T01:05:52.000Z [ERROR] tidal-agent: Captured non-zero exit code from child process
+2026-12-26T01:05:53.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P1
+2026-12-26T01:05:54.000Z [INFO] tidal-agent: Job JOB_CALC_MARGINS run_id=RUN_001 exited with exit_code=1 status=COMPLETED_ABNORMALLY
