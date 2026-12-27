@@ -22,6 +22,7 @@ from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 from psycopg.rows import dict_row
+from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field
 
 from backend.app.agent.llm import get_llm
@@ -99,7 +100,7 @@ async def ensure_audit_table(checkpoint_db_url: str | None = None) -> None:
     """Create remediation_audit_log idempotently using CHECKPOINT_DB_URL (admin/write role)."""
     url = checkpoint_db_url or _get_checkpoint_db_url()
     async with await psycopg.AsyncConnection.connect(
-        url, autocommit=True, row_factory=dict_row
+        url, autocommit=True, row_factory=dict_row, prepare_threshold=0
     ) as conn:
         await conn.execute(
             """
@@ -131,7 +132,7 @@ async def _write_audit_row(
 ) -> None:
     url = checkpoint_db_url or _get_checkpoint_db_url()
     async with await psycopg.AsyncConnection.connect(
-        url, autocommit=True, row_factory=dict_row
+        url, autocommit=True, row_factory=dict_row, prepare_threshold=0
     ) as conn:
         await conn.execute(
             """
@@ -157,14 +158,30 @@ async def _write_audit_row(
 async def create_postgres_checkpointer(
     checkpoint_db_url: str | None = None,
 ) -> AsyncIterator[AsyncPostgresSaver]:
-    """Open an AsyncPostgresSaver checkpointer with autocommit=True and dict_row."""
+    """Open an AsyncPostgresSaver backed by a self-healing AsyncConnectionPool.
+
+    Uses check_connection + max_idle recycling + prepare_threshold=0 so idle SSL
+    drops from Neon Serverless Postgres / PgBouncer recover automatically.
+    """
     load_dotenv(PROJECT_ROOT / ".env")
     url = checkpoint_db_url or _get_checkpoint_db_url()
     await ensure_audit_table(url)
-    async with await psycopg.AsyncConnection.connect(
-        url, autocommit=True, row_factory=dict_row
-    ) as conn:
-        saver = AsyncPostgresSaver(conn)
+    async with AsyncConnectionPool(
+        conninfo=url,
+        min_size=1,
+        max_size=5,
+        max_idle=120,
+        open=False,
+        check=AsyncConnectionPool.check_connection,
+        kwargs={
+            "autocommit": True,
+            "row_factory": dict_row,
+            "prepare_threshold": 0,
+        },
+    ) as pool:
+        await pool.open()
+        await pool.wait()
+        saver = AsyncPostgresSaver(pool)
         await saver.setup()
         yield saver
 
