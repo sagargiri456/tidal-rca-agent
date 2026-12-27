@@ -1,0 +1,48 @@
+2026-12-26T04:50:00.000Z [INFO] tidal-agent: Dispatching JOB_PART_QUERY_FIN run_id=RUN_012 host=fin-rpt-02.prod.internal user=rpt_svc
+2026-12-26T04:50:01.000Z [INFO] part_query: Connected to pg-fin-dw.prod.internal:5432 db=warehouse role=rpt_svc
+2026-12-26T04:50:02.000Z [INFO] part_query: Target partition table fin_partition_2026_12
+2026-12-26T04:50:03.000Z [INFO] part_query: Preparing report slice definition 01/35
+2026-12-26T04:50:04.000Z [INFO] part_query: Preparing report slice definition 02/35
+2026-12-26T04:50:05.000Z [INFO] part_query: Preparing report slice definition 03/35
+2026-12-26T04:50:06.000Z [INFO] part_query: Preparing report slice definition 04/35
+2026-12-26T04:50:07.000Z [INFO] part_query: Preparing report slice definition 05/35
+2026-12-26T04:50:08.000Z [INFO] part_query: Preparing report slice definition 06/35
+2026-12-26T04:50:09.000Z [INFO] part_query: Preparing report slice definition 07/35
+2026-12-26T04:50:10.000Z [INFO] part_query: Preparing report slice definition 08/35
+2026-12-26T04:50:11.000Z [INFO] part_query: Preparing report slice definition 09/35
+2026-12-26T04:50:12.000Z [INFO] part_query: Preparing report slice definition 10/35
+2026-12-26T04:50:13.000Z [INFO] part_query: Preparing report slice definition 11/35
+2026-12-26T04:50:14.000Z [INFO] part_query: Preparing report slice definition 12/35
+2026-12-26T04:50:15.000Z [INFO] part_query: Preparing report slice definition 13/35
+2026-12-26T04:50:16.000Z [INFO] part_query: Preparing report slice definition 14/35
+2026-12-26T04:50:17.000Z [INFO] part_query: Preparing report slice definition 15/35
+2026-12-26T04:50:18.000Z [INFO] part_query: Preparing report slice definition 16/35
+2026-12-26T04:50:19.000Z [INFO] part_query: Preparing report slice definition 17/35
+2026-12-26T04:50:20.000Z [INFO] part_query: Preparing report slice definition 18/35
+2026-12-26T04:50:21.000Z [INFO] part_query: Preparing report slice definition 19/35
+2026-12-26T04:50:22.000Z [INFO] part_query: Preparing report slice definition 20/35
+2026-12-26T04:50:23.000Z [INFO] part_query: Preparing report slice definition 21/35
+2026-12-26T04:50:24.000Z [INFO] part_query: Preparing report slice definition 22/35
+2026-12-26T04:50:25.000Z [INFO] part_query: Preparing report slice definition 23/35
+2026-12-26T04:50:26.000Z [INFO] part_query: Preparing report slice definition 24/35
+2026-12-26T04:50:27.000Z [INFO] part_query: Preparing report slice definition 25/35
+2026-12-26T04:50:28.000Z [INFO] part_query: Preparing report slice definition 26/35
+2026-12-26T04:50:29.000Z [INFO] part_query: Preparing report slice definition 27/35
+2026-12-26T04:50:30.000Z [INFO] part_query: Preparing report slice definition 28/35
+2026-12-26T04:50:31.000Z [INFO] part_query: Preparing report slice definition 29/35
+2026-12-26T04:50:32.000Z [INFO] part_query: Preparing report slice definition 30/35
+2026-12-26T04:50:33.000Z [INFO] part_query: Preparing report slice definition 31/35
+2026-12-26T04:50:34.000Z [INFO] part_query: Preparing report slice definition 32/35
+2026-12-26T04:50:35.000Z [INFO] part_query: Preparing report slice definition 33/35
+2026-12-26T04:50:36.000Z [INFO] part_query: Preparing report slice definition 34/35
+2026-12-26T04:50:37.000Z [INFO] part_query: Preparing report slice definition 35/35
+2026-12-26T04:50:39.000Z [INFO] part_query: Executing SELECT desk_id, SUM(notional) FROM fin_partition_2026_12 GROUP BY desk_id
+2026-12-26T04:50:40.000Z [ERROR] stderr: ERROR: 42501: permission denied for table fin_partition_2026_12
+2026-12-26T04:50:41.000Z [ERROR] part_query: Role rpt_svc lacks SELECT privilege on newly rotated partition fin_partition_2026_12
+2026-12-26T04:50:42.000Z [INFO] part_query: Prior partition fin_partition_2026_11 remains readable by rpt_svc
+2026-12-26T04:50:43.000Z [INFO] part_query: Closing DB session without partial report write
+2026-12-26T04:50:44.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P2
+2026-12-26T04:50:45.000Z [ERROR] tidal-agent: Child exited with exit_code=2 (SQLSTATE 42501)
+2026-12-26T04:50:46.000Z [INFO] tidal-agent: JOB_PART_QUERY_FIN run_id=RUN_012 status=COMPLETED_ABNORMALLY
+2026-12-26T04:50:47.000Z [INFO] tidal-agent: Log stream finalized
+2026-12-26T04:50:48.000Z [INFO] tidal-agent: Grant drift alert queued

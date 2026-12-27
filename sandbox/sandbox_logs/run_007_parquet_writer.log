@@ -1,0 +1,44 @@
+2026-12-26T04:20:00.000Z [INFO] tidal-agent: Dispatching JOB_PARQUET_WRITER run_id=RUN_007_UP host=fin-lake-01.prod.internal
+2026-12-26T04:20:01.000Z [INFO] parquet_writer: Target path /datalake/positions/positions_20261226.parquet
+2026-12-26T04:20:03.000Z [INFO] parquet_writer: Flushed row group 01/40 rows=5000
+2026-12-26T04:20:06.000Z [INFO] parquet_writer: Flushed row group 02/40 rows=5000
+2026-12-26T04:20:09.000Z [INFO] parquet_writer: Flushed row group 03/40 rows=5000
+2026-12-26T04:20:12.000Z [INFO] parquet_writer: Flushed row group 04/40 rows=5000
+2026-12-26T04:20:15.000Z [INFO] parquet_writer: Flushed row group 05/40 rows=5000
+2026-12-26T04:20:18.000Z [INFO] parquet_writer: Flushed row group 06/40 rows=5000
+2026-12-26T04:20:21.000Z [INFO] parquet_writer: Flushed row group 07/40 rows=5000
+2026-12-26T04:20:24.000Z [INFO] parquet_writer: Flushed row group 08/40 rows=5000
+2026-12-26T04:20:27.000Z [INFO] parquet_writer: Flushed row group 09/40 rows=5000
+2026-12-26T04:20:30.000Z [INFO] parquet_writer: Flushed row group 10/40 rows=5000
+2026-12-26T04:20:33.000Z [INFO] parquet_writer: Flushed row group 11/40 rows=5000
+2026-12-26T04:20:36.000Z [INFO] parquet_writer: Flushed row group 12/40 rows=5000
+2026-12-26T04:20:39.000Z [INFO] parquet_writer: Flushed row group 13/40 rows=5000
+2026-12-26T04:20:42.000Z [INFO] parquet_writer: Flushed row group 14/40 rows=5000
+2026-12-26T04:20:45.000Z [INFO] parquet_writer: Flushed row group 15/40 rows=5000
+2026-12-26T04:20:48.000Z [INFO] parquet_writer: Flushed row group 16/40 rows=5000
+2026-12-26T04:20:51.000Z [INFO] parquet_writer: Flushed row group 17/40 rows=5000
+2026-12-26T04:20:54.000Z [INFO] parquet_writer: Flushed row group 18/40 rows=5000
+2026-12-26T04:20:57.000Z [INFO] parquet_writer: Flushed row group 19/40 rows=5000
+2026-12-26T04:21:00.000Z [INFO] parquet_writer: Flushed row group 20/40 rows=5000
+2026-12-26T04:21:03.000Z [INFO] parquet_writer: Flushed row group 21/40 rows=5000
+2026-12-26T04:21:06.000Z [INFO] parquet_writer: Flushed row group 22/40 rows=5000
+2026-12-26T04:21:09.000Z [INFO] parquet_writer: Flushed row group 23/40 rows=5000
+2026-12-26T04:21:12.000Z [INFO] parquet_writer: Flushed row group 24/40 rows=5000
+2026-12-26T04:21:15.000Z [INFO] parquet_writer: Flushed row group 25/40 rows=5000
+2026-12-26T04:21:18.000Z [INFO] parquet_writer: Flushed row group 26/40 rows=5000
+2026-12-26T04:21:21.000Z [INFO] parquet_writer: Flushed row group 27/40 rows=5000
+2026-12-26T04:21:24.000Z [INFO] parquet_writer: Flushed row group 28/40 rows=5000
+2026-12-26T04:21:27.000Z [INFO] parquet_writer: Flushed row group 29/40 rows=5000
+2026-12-26T04:21:30.000Z [INFO] parquet_writer: Flushed row group 30/40 rows=5000
+2026-12-26T04:21:33.000Z [INFO] parquet_writer: Flushed row group 31/40 rows=5000
+2026-12-26T04:21:36.000Z [INFO] parquet_writer: Flushed row group 32/40 rows=5000
+2026-12-26T04:21:39.000Z [INFO] parquet_writer: Flushed row group 33/40 rows=5000
+2026-12-26T04:21:42.000Z [INFO] parquet_writer: Flushed row group 34/40 rows=5000
+2026-12-26T04:21:45.000Z [INFO] parquet_writer: Flushed row group 35/40 rows=5000
+2026-12-26T04:21:48.000Z [INFO] parquet_writer: Flushed row group 36/40 rows=5000
+2026-12-26T04:21:52.000Z [WARN] parquet_writer: Remote storage write interrupted during row group 37/40
+2026-12-26T04:21:53.000Z [WARN] parquet_writer: Truncated write detected (bytes_written=4194304, footer_written=false)
+2026-12-26T04:21:54.000Z [WARN] parquet_writer: Post-write footer validation disabled (validate_magic_bytes=false)
+2026-12-26T04:21:55.000Z [INFO] parquet_writer: Ignoring partial flush warning and closing file descriptor
+2026-12-26T04:21:56.000Z [INFO] tidal-agent: JOB_PARQUET_WRITER run_id=RUN_007_UP exited with exit_code=0 status=COMPLETED_NORMALLY
+2026-12-26T04:21:57.000Z [INFO] tidal-agent: Log stream closed

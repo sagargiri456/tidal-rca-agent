@@ -1,0 +1,48 @@
+2026-12-26T04:40:00.000Z [INFO] tidal-agent: Dispatching JOB_CSV_CLAIMS_COPY run_id=RUN_010 host=fin-etl-03.prod.internal
+2026-12-26T04:40:01.000Z [INFO] csv_copy: Reading inbound CSV /inbound/claims_20261226.csv
+2026-12-26T04:40:02.000Z [INFO] csv_copy: Expected column count for claims_staging=14
+2026-12-26T04:40:03.000Z [INFO] csv_copy: Validating staging partition chunk 01/35
+2026-12-26T04:40:04.000Z [INFO] csv_copy: Validating staging partition chunk 02/35
+2026-12-26T04:40:05.000Z [INFO] csv_copy: Validating staging partition chunk 03/35
+2026-12-26T04:40:06.000Z [INFO] csv_copy: Validating staging partition chunk 04/35
+2026-12-26T04:40:07.000Z [INFO] csv_copy: Validating staging partition chunk 05/35
+2026-12-26T04:40:08.000Z [INFO] csv_copy: Validating staging partition chunk 06/35
+2026-12-26T04:40:09.000Z [INFO] csv_copy: Validating staging partition chunk 07/35
+2026-12-26T04:40:10.000Z [INFO] csv_copy: Validating staging partition chunk 08/35
+2026-12-26T04:40:11.000Z [INFO] csv_copy: Validating staging partition chunk 09/35
+2026-12-26T04:40:12.000Z [INFO] csv_copy: Validating staging partition chunk 10/35
+2026-12-26T04:40:13.000Z [INFO] csv_copy: Validating staging partition chunk 11/35
+2026-12-26T04:40:14.000Z [INFO] csv_copy: Validating staging partition chunk 12/35
+2026-12-26T04:40:15.000Z [INFO] csv_copy: Validating staging partition chunk 13/35
+2026-12-26T04:40:16.000Z [INFO] csv_copy: Validating staging partition chunk 14/35
+2026-12-26T04:40:17.000Z [INFO] csv_copy: Validating staging partition chunk 15/35
+2026-12-26T04:40:18.000Z [INFO] csv_copy: Validating staging partition chunk 16/35
+2026-12-26T04:40:19.000Z [INFO] csv_copy: Validating staging partition chunk 17/35
+2026-12-26T04:40:20.000Z [INFO] csv_copy: Validating staging partition chunk 18/35
+2026-12-26T04:40:21.000Z [INFO] csv_copy: Validating staging partition chunk 19/35
+2026-12-26T04:40:22.000Z [INFO] csv_copy: Validating staging partition chunk 20/35
+2026-12-26T04:40:23.000Z [INFO] csv_copy: Validating staging partition chunk 21/35
+2026-12-26T04:40:24.000Z [INFO] csv_copy: Validating staging partition chunk 22/35
+2026-12-26T04:40:25.000Z [INFO] csv_copy: Validating staging partition chunk 23/35
+2026-12-26T04:40:26.000Z [INFO] csv_copy: Validating staging partition chunk 24/35
+2026-12-26T04:40:27.000Z [INFO] csv_copy: Validating staging partition chunk 25/35
+2026-12-26T04:40:28.000Z [INFO] csv_copy: Validating staging partition chunk 26/35
+2026-12-26T04:40:29.000Z [INFO] csv_copy: Validating staging partition chunk 27/35
+2026-12-26T04:40:30.000Z [INFO] csv_copy: Validating staging partition chunk 28/35
+2026-12-26T04:40:31.000Z [INFO] csv_copy: Validating staging partition chunk 29/35
+2026-12-26T04:40:32.000Z [INFO] csv_copy: Validating staging partition chunk 30/35
+2026-12-26T04:40:33.000Z [INFO] csv_copy: Validating staging partition chunk 31/35
+2026-12-26T04:40:34.000Z [INFO] csv_copy: Validating staging partition chunk 32/35
+2026-12-26T04:40:35.000Z [INFO] csv_copy: Validating staging partition chunk 33/35
+2026-12-26T04:40:36.000Z [INFO] csv_copy: Validating staging partition chunk 34/35
+2026-12-26T04:40:37.000Z [INFO] csv_copy: Validating staging partition chunk 35/35
+2026-12-26T04:40:39.000Z [INFO] csv_copy: Starting PostgreSQL COPY claims_staging FROM '/inbound/claims_20261226.csv' CSV HEADER
+2026-12-26T04:40:40.000Z [WARN] csv_copy: Header line contains 15 columns (unexpected extra column: 'vendor_tax_region')
+2026-12-26T04:40:41.000Z [ERROR] stderr: ERROR: 22P04: extra data after last expected column
+2026-12-26T04:40:41.000Z [ERROR] stderr: CONTEXT: COPY claims_staging, line 2: "CLM-99102,2026-12-26,1420.50,...,US-EAST"
+2026-12-26T04:40:42.000Z [ERROR] csv_copy: Schema drift detected between inbound CSV and claims_staging table definition
+2026-12-26T04:40:43.000Z [INFO] csv_copy: Transaction rolled back; 0 rows loaded into claims_staging
+2026-12-26T04:40:44.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P2
+2026-12-26T04:40:45.000Z [ERROR] tidal-agent: Child exited with exit_code=1
+2026-12-26T04:40:46.000Z [INFO] tidal-agent: JOB_CSV_CLAIMS_COPY run_id=RUN_010 status=COMPLETED_ABNORMALLY
+2026-12-26T04:40:47.000Z [INFO] tidal-agent: Log stream finalized

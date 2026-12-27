@@ -1,0 +1,48 @@
+2026-12-26T04:30:00.000Z [INFO] tidal-agent: Dispatching JOB_POOL_BATCH_LOADER run_id=RUN_008 host=fin-db-pool-01.prod.internal
+2026-12-26T04:30:01.000Z [INFO] pool_loader: Opening PostgreSQL connection pool to pg-fin-pool.prod.internal:5432 (max_connections=200)
+2026-12-26T04:30:02.000Z [WARN] pool_loader: Active concurrent jobs detected on fin-db-pool-01.prod.internal (JOB_ACCT_SWEEP, JOB_LEDGER_POST, JOB_RECON_ADJUST)
+2026-12-26T04:30:03.000Z [WARN] pool_loader: Connection attempt 01/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:04.000Z [WARN] pool_loader: Connection attempt 02/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:05.000Z [WARN] pool_loader: Connection attempt 03/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:06.000Z [WARN] pool_loader: Connection attempt 04/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:07.000Z [WARN] pool_loader: Connection attempt 05/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:08.000Z [WARN] pool_loader: Connection attempt 06/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:09.000Z [WARN] pool_loader: Connection attempt 07/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:10.000Z [WARN] pool_loader: Connection attempt 08/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:11.000Z [WARN] pool_loader: Connection attempt 09/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:12.000Z [WARN] pool_loader: Connection attempt 10/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:13.000Z [WARN] pool_loader: Connection attempt 11/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:14.000Z [WARN] pool_loader: Connection attempt 12/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:15.000Z [WARN] pool_loader: Connection attempt 13/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:16.000Z [WARN] pool_loader: Connection attempt 14/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:17.000Z [WARN] pool_loader: Connection attempt 15/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:18.000Z [WARN] pool_loader: Connection attempt 16/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:19.000Z [WARN] pool_loader: Connection attempt 17/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:20.000Z [WARN] pool_loader: Connection attempt 18/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:21.000Z [WARN] pool_loader: Connection attempt 19/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:22.000Z [WARN] pool_loader: Connection attempt 20/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:23.000Z [WARN] pool_loader: Connection attempt 21/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:24.000Z [WARN] pool_loader: Connection attempt 22/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:25.000Z [WARN] pool_loader: Connection attempt 23/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:26.000Z [WARN] pool_loader: Connection attempt 24/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:27.000Z [WARN] pool_loader: Connection attempt 25/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:28.000Z [WARN] pool_loader: Connection attempt 26/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:29.000Z [WARN] pool_loader: Connection attempt 27/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:30.000Z [WARN] pool_loader: Connection attempt 28/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:31.000Z [WARN] pool_loader: Connection attempt 29/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:32.000Z [WARN] pool_loader: Connection attempt 30/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:33.000Z [WARN] pool_loader: Connection attempt 31/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:34.000Z [WARN] pool_loader: Connection attempt 32/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:35.000Z [WARN] pool_loader: Connection attempt 33/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:36.000Z [WARN] pool_loader: Connection attempt 34/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:37.000Z [WARN] pool_loader: Connection attempt 35/35 waiting on available backend slot (in_use=200/200)
+2026-12-26T04:30:40.000Z [ERROR] stderr: FATAL: sorry, too many clients already
+2026-12-26T04:30:41.000Z [ERROR] stderr: psql: error: connection to server at pg-fin-pool.prod.internal port 5432 failed: FATAL: sorry, too many clients already
+2026-12-26T04:30:42.000Z [ERROR] pool_loader: Pool exhaustion triggered by overlapping batch jobs sharing fin-db-pool-01.prod.internal
+2026-12-26T04:30:43.000Z [INFO] pool_loader: Active connection snapshot: 196 idle_in_transaction / active batch clients
+2026-12-26T04:30:44.000Z [ERROR] pool_loader: Exhausted connection retry budget after 35 attempts
+2026-12-26T04:30:45.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P1
+2026-12-26T04:30:46.000Z [ERROR] tidal-agent: Child exited with exit_code=2
+2026-12-26T04:30:47.000Z [INFO] tidal-agent: JOB_POOL_BATCH_LOADER run_id=RUN_008 status=COMPLETED_ABNORMALLY
+2026-12-26T04:30:48.000Z [INFO] tidal-agent: Log stream finalized
+2026-12-26T04:30:49.000Z [INFO] tidal-agent: Connection telemetry uploaded

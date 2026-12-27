@@ -1,0 +1,51 @@
+2026-12-26T04:35:00.000Z [INFO] tidal-agent: Dispatching JOB_ACCT_SWEEP run_id=RUN_009 host=fin-db-pool-01.prod.internal user=ledger_svc
+2026-12-26T04:35:01.000Z [INFO] acct_sweep: Connected pid=62490 lock_timeout=30s db=ledger
+2026-12-26T04:35:02.000Z [INFO] acct_sweep: Executing UPDATE account_balances SET swept=TRUE WHERE active=TRUE
+2026-12-26T04:35:03.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=1s)
+2026-12-26T04:35:04.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=2s)
+2026-12-26T04:35:05.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=3s)
+2026-12-26T04:35:06.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=4s)
+2026-12-26T04:35:07.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=5s)
+2026-12-26T04:35:08.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=6s)
+2026-12-26T04:35:09.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=7s)
+2026-12-26T04:35:10.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=8s)
+2026-12-26T04:35:11.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=9s)
+2026-12-26T04:35:12.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=10s)
+2026-12-26T04:35:13.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=11s)
+2026-12-26T04:35:14.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=12s)
+2026-12-26T04:35:15.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=13s)
+2026-12-26T04:35:16.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=14s)
+2026-12-26T04:35:17.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=15s)
+2026-12-26T04:35:18.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=16s)
+2026-12-26T04:35:19.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=17s)
+2026-12-26T04:35:20.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=18s)
+2026-12-26T04:35:21.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=19s)
+2026-12-26T04:35:22.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=20s)
+2026-12-26T04:35:23.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=21s)
+2026-12-26T04:35:24.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=22s)
+2026-12-26T04:35:25.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=23s)
+2026-12-26T04:35:26.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=24s)
+2026-12-26T04:35:27.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=25s)
+2026-12-26T04:35:28.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=26s)
+2026-12-26T04:35:29.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=27s)
+2026-12-26T04:35:30.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=28s)
+2026-12-26T04:35:31.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=29s)
+2026-12-26T04:35:32.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=30s)
+2026-12-26T04:35:33.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=31s)
+2026-12-26T04:35:34.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=32s)
+2026-12-26T04:35:35.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=33s)
+2026-12-26T04:35:36.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=34s)
+2026-12-26T04:35:37.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=35s)
+2026-12-26T04:35:38.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=36s)
+2026-12-26T04:35:39.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=37s)
+2026-12-26T04:35:40.000Z [WARN] acct_sweep: Waiting for ExclusiveLock on table account_balances held by pid=62411 (elapsed=38s)
+2026-12-26T04:35:42.000Z [ERROR] stderr: ERROR: 55P03: canceling statement due to lock timeout
+2026-12-26T04:35:42.000Z [ERROR] stderr: CONTEXT: while updating row in relation "account_balances"
+2026-12-26T04:35:43.000Z [ERROR] acct_sweep: Blocking session pid=62411 running unindexed full-table scan: SELECT * FROM account_balances WHERE notes LIKE '%PENDING%'
+2026-12-26T04:35:44.000Z [INFO] acct_sweep: Lock snapshot written to mock_db_locks (error_code=55P03, wait_duration_sec=30)
+2026-12-26T04:35:45.000Z [INFO] acct_sweep: Rolling back transaction pid=62490
+2026-12-26T04:35:46.000Z [INFO] acct_sweep: Closing DB session
+2026-12-26T04:35:47.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P1
+2026-12-26T04:35:48.000Z [ERROR] tidal-agent: Child exited with exit_code=2 (SQLSTATE 55P03)
+2026-12-26T04:35:49.000Z [INFO] tidal-agent: JOB_ACCT_SWEEP run_id=RUN_009 status=COMPLETED_ABNORMALLY
+2026-12-26T04:35:50.000Z [INFO] tidal-agent: Log stream finalized

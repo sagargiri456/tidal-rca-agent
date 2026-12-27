@@ -8,6 +8,8 @@ from typing import Any
 
 from deepeval.metrics import GEval, ToolCorrectnessMetric
 from deepeval.models import GeminiModel
+from deepeval.models.base_model import DeepEvalBaseLLM
+from deepeval.models.llms.openai_model import OpenAIModel
 from deepeval.test_case import SingleTurnParams
 
 VALID_CATEGORIES: frozenset[str] = frozenset(
@@ -28,18 +30,47 @@ def _strip_provider_prefix(model_name: str) -> str:
     return model_name.strip()
 
 
-def build_judge_model() -> GeminiModel:
-    """Build the DeepEval GeminiModel judge without setting temperature (Gemini 3.x default)."""
+def _is_openai_model(raw_model: str) -> bool:
+    lower = raw_model.strip().lower()
+    if lower.startswith("openai:"):
+        return True
+    stripped = _strip_provider_prefix(lower)
+    return stripped.startswith(("gpt-", "o1", "o3", "o4", "chatgpt-"))
+
+
+def build_judge_model() -> DeepEvalBaseLLM:
+    """Build the DeepEval judge model (OpenAI by default when configured, or Gemini).
+
+    Supports:
+      - OpenAI: `openai:gpt-4.1-mini`, `gpt-4o-mini`, `o4-mini`, etc. (uses OPENAI_API_KEY, optional OPENAI_BASE_URL)
+      - Gemini: `gemini-3.6-flash`, `google_genai:gemini-3.6-flash`, etc. (omits temperature for Gemini 3.x default)
+    """
     raw_model = os.getenv("EVAL_JUDGE_MODEL", "").strip()
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip() or None
+    google_key = os.getenv("GOOGLE_API_KEY", "").strip() or None
+
     if not raw_model:
-        raw_model = os.getenv("LLM_MODEL", "gemini-3.8-flash").strip()
-    model_name = _strip_provider_prefix(raw_model) or "gemini-3.8-flash"
-    api_key = os.getenv("GOOGLE_API_KEY", "").strip() or None
+        raw_model = "openai:gpt-4.1-mini" if openai_key else os.getenv("LLM_MODEL", "gemini-3.6-flash").strip()
+
+    if _is_openai_model(raw_model):
+        model_name = _strip_provider_prefix(raw_model) or "gpt-4.1-mini"
+        base_url = os.getenv("OPENAI_BASE_URL", "").strip() or None
+        kwargs: dict[str, Any] = {
+            "model": model_name,
+            "api_key": openai_key,
+            "base_url": base_url,
+        }
+        # Reasoning models (o1/o3/o4) reject custom temperature; standard GPT models use 0.
+        if not model_name.lower().startswith(("o1", "o3", "o4")):
+            kwargs["temperature"] = 0
+        return OpenAIModel(**kwargs)
+
+    model_name = _strip_provider_prefix(raw_model) or "gemini-3.6-flash"
     # Intentionally omit temperature so Gemini 3.x uses Google's recommended default.
-    return GeminiModel(model=model_name, api_key=api_key)
+    return GeminiModel(model=model_name, api_key=google_key)
 
 
-def build_rca_correctness_metric(judge_model: GeminiModel) -> GEval:
+def build_rca_correctness_metric(judge_model: DeepEvalBaseLLM) -> GEval:
     """Build GEval rubric grading factual accuracy of the RCA report against golden facts."""
     return GEval(
         name="RCA Root Cause Accuracy",
@@ -61,9 +92,12 @@ def build_rca_correctness_metric(judge_model: GeminiModel) -> GEval:
     )
 
 
-def build_tool_correctness_metric() -> ToolCorrectnessMetric:
+def build_tool_correctness_metric(
+    judge_model: DeepEvalBaseLLM | None = None,
+) -> ToolCorrectnessMetric:
     """Build DeepEval ToolCorrectnessMetric allowing extra deep-dive tools in any order."""
     return ToolCorrectnessMetric(
+        model=judge_model or build_judge_model(),
         should_consider_ordering=False,
         should_exact_match=False,
         threshold=0.90,

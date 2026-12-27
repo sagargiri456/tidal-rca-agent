@@ -1,0 +1,50 @@
+2026-12-26T04:25:00.000Z [INFO] tidal-agent: Dispatching JOB_ANALYTICS_INGEST run_id=RUN_007 host=fin-lake-02.prod.internal
+2026-12-26T04:25:01.000Z [INFO] analytics_ingest: Upstream JOB_PARQUET_WRITER=COMPLETED_NORMALLY satisfied
+2026-12-26T04:25:02.000Z [INFO] analytics_ingest: Opening /datalake/positions/positions_20261226.parquet
+2026-12-26T04:25:01.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 01/37
+2026-12-26T04:25:02.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 02/37
+2026-12-26T04:25:03.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 03/37
+2026-12-26T04:25:04.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 04/37
+2026-12-26T04:25:05.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 05/37
+2026-12-26T04:25:06.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 06/37
+2026-12-26T04:25:07.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 07/37
+2026-12-26T04:25:08.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 08/37
+2026-12-26T04:25:09.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 09/37
+2026-12-26T04:25:10.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 10/37
+2026-12-26T04:25:11.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 11/37
+2026-12-26T04:25:12.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 12/37
+2026-12-26T04:25:13.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 13/37
+2026-12-26T04:25:14.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 14/37
+2026-12-26T04:25:15.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 15/37
+2026-12-26T04:25:16.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 16/37
+2026-12-26T04:25:17.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 17/37
+2026-12-26T04:25:18.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 18/37
+2026-12-26T04:25:19.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 19/37
+2026-12-26T04:25:20.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 20/37
+2026-12-26T04:25:21.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 21/37
+2026-12-26T04:25:22.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 22/37
+2026-12-26T04:25:23.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 23/37
+2026-12-26T04:25:24.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 24/37
+2026-12-26T04:25:25.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 25/37
+2026-12-26T04:25:26.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 26/37
+2026-12-26T04:25:27.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 27/37
+2026-12-26T04:25:28.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 28/37
+2026-12-26T04:25:29.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 29/37
+2026-12-26T04:25:30.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 30/37
+2026-12-26T04:25:31.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 31/37
+2026-12-26T04:25:32.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 32/37
+2026-12-26T04:25:33.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 33/37
+2026-12-26T04:25:34.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 34/37
+2026-12-26T04:25:35.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 35/37
+2026-12-26T04:25:36.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 36/37
+2026-12-26T04:25:37.000Z [INFO] analytics_ingest: Initializing reader metadata check stage 37/37
+2026-12-26T04:25:40.000Z [INFO] analytics_ingest: File size observed=4194304 bytes (expected ~48000000 bytes)
+2026-12-26T04:25:41.000Z [INFO] analytics_ingest: Reading trailing 4-byte Parquet magic footer
+2026-12-26T04:25:42.000Z [ERROR] stderr: ParquetMagicBytesError: File /datalake/positions/positions_20261226.parquet missing PAR1 footer (corrupted/truncated write from upstream)
+2026-12-26T04:25:43.000Z [ERROR] analytics_ingest: Cannot deserialize Parquet schema metadata
+2026-12-26T04:25:44.000Z [ERROR] analytics_ingest: Aborting analytics load; downstream dashboards retain prior day snapshot
+2026-12-26T04:25:45.000Z [INFO] analytics_ingest: Upstream run_id=RUN_007_UP flagged for inspection
+2026-12-26T04:25:46.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P1
+2026-12-26T04:25:47.000Z [ERROR] tidal-agent: Child exited with exit_code=1
+2026-12-26T04:25:48.000Z [INFO] tidal-agent: JOB_ANALYTICS_INGEST run_id=RUN_007 status=COMPLETED_ABNORMALLY
+2026-12-26T04:25:49.000Z [INFO] tidal-agent: Log stream finalized

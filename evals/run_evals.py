@@ -115,7 +115,7 @@ async def _run_suite(suite: str, output_path: Path, markdown_path: Path) -> int:
     goldens = _load_goldens(suite)
     judge_model = build_judge_model()
     rca_metric = build_rca_correctness_metric(judge_model)
-    tool_metric = build_tool_correctness_metric()
+    tool_metric = build_tool_correctness_metric(judge_model)
 
     session_tag = uuid.uuid4().hex[:8]
     case_results: list[dict[str, Any]] = []

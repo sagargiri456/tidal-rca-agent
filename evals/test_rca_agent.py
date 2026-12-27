@@ -57,7 +57,7 @@ async def test_rca_scenario(golden: dict[str, Any]) -> None:
 
     judge = build_judge_model()
     rca_metric = build_rca_correctness_metric(judge)
-    tool_metric = build_tool_correctness_metric()
+    tool_metric = build_tool_correctness_metric(judge)
     expected_facts = "\n".join(f"- {f}" for f in golden["expected_root_cause_facts"])
 
     test_case = LLMTestCase(

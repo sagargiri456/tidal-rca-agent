@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer base {
+  @import "@xyflow/react/dist/style.css";
+}
+
+@theme inline {
+  --color-background: #090d16;
+  --color-foreground: #e6edf7;
+  --color-surface: #0f1623;
+  --color-surface-elevated: #141d2e;
+  --color-border: #1e293b;
+  --color-border-bright: #334155;
+  --color-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  --color-ok: #10b981;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Dark theme polish for React Flow controls & minimap */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls button {
+  background-color: #141d2e !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: #1e293b !important;
+}
+
+.react-flow__controls svg {
+  fill: #cbd5e1 !important;
+}

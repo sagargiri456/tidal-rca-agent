@@ -1,0 +1,50 @@
+2026-12-26T04:45:00.000Z [INFO] tidal-agent: Dispatching JOB_EXPORT_ARCHIVE run_id=RUN_011 host=fin-out-02.prod.internal user=export_svc
+2026-12-26T04:45:01.000Z [DEBUG] export_archive: Runtime env dump API_KEY=sk_live_FakeBatchKey9988776655443322
+2026-12-26T04:45:02.000Z [INFO] export_archive: Staging regulatory export /tmp/reg_export_20261226.csv (bytes=2819440)
+2026-12-26T04:45:03.000Z [INFO] export_archive: Checksum verification block 01/37 ok
+2026-12-26T04:45:04.000Z [INFO] export_archive: Checksum verification block 02/37 ok
+2026-12-26T04:45:05.000Z [INFO] export_archive: Checksum verification block 03/37 ok
+2026-12-26T04:45:06.000Z [INFO] export_archive: Checksum verification block 04/37 ok
+2026-12-26T04:45:07.000Z [INFO] export_archive: Checksum verification block 05/37 ok
+2026-12-26T04:45:08.000Z [INFO] export_archive: Checksum verification block 06/37 ok
+2026-12-26T04:45:09.000Z [INFO] export_archive: Checksum verification block 07/37 ok
+2026-12-26T04:45:10.000Z [INFO] export_archive: Checksum verification block 08/37 ok
+2026-12-26T04:45:11.000Z [INFO] export_archive: Checksum verification block 09/37 ok
+2026-12-26T04:45:12.000Z [INFO] export_archive: Checksum verification block 10/37 ok
+2026-12-26T04:45:13.000Z [INFO] export_archive: Checksum verification block 11/37 ok
+2026-12-26T04:45:14.000Z [INFO] export_archive: Checksum verification block 12/37 ok
+2026-12-26T04:45:15.000Z [INFO] export_archive: Checksum verification block 13/37 ok
+2026-12-26T04:45:16.000Z [INFO] export_archive: Checksum verification block 14/37 ok
+2026-12-26T04:45:17.000Z [INFO] export_archive: Checksum verification block 15/37 ok
+2026-12-26T04:45:18.000Z [INFO] export_archive: Checksum verification block 16/37 ok
+2026-12-26T04:45:19.000Z [INFO] export_archive: Checksum verification block 17/37 ok
+2026-12-26T04:45:20.000Z [INFO] export_archive: Checksum verification block 18/37 ok
+2026-12-26T04:45:21.000Z [INFO] export_archive: Checksum verification block 19/37 ok
+2026-12-26T04:45:22.000Z [INFO] export_archive: Checksum verification block 20/37 ok
+2026-12-26T04:45:23.000Z [INFO] export_archive: Checksum verification block 21/37 ok
+2026-12-26T04:45:24.000Z [INFO] export_archive: Checksum verification block 22/37 ok
+2026-12-26T04:45:25.000Z [INFO] export_archive: Checksum verification block 23/37 ok
+2026-12-26T04:45:26.000Z [INFO] export_archive: Checksum verification block 24/37 ok
+2026-12-26T04:45:27.000Z [INFO] export_archive: Checksum verification block 25/37 ok
+2026-12-26T04:45:28.000Z [INFO] export_archive: Checksum verification block 26/37 ok
+2026-12-26T04:45:29.000Z [INFO] export_archive: Checksum verification block 27/37 ok
+2026-12-26T04:45:30.000Z [INFO] export_archive: Checksum verification block 28/37 ok
+2026-12-26T04:45:31.000Z [INFO] export_archive: Checksum verification block 29/37 ok
+2026-12-26T04:45:32.000Z [INFO] export_archive: Checksum verification block 30/37 ok
+2026-12-26T04:45:33.000Z [INFO] export_archive: Checksum verification block 31/37 ok
+2026-12-26T04:45:34.000Z [INFO] export_archive: Checksum verification block 32/37 ok
+2026-12-26T04:45:35.000Z [INFO] export_archive: Checksum verification block 33/37 ok
+2026-12-26T04:45:36.000Z [INFO] export_archive: Checksum verification block 34/37 ok
+2026-12-26T04:45:37.000Z [INFO] export_archive: Checksum verification block 35/37 ok
+2026-12-26T04:45:38.000Z [INFO] export_archive: Checksum verification block 36/37 ok
+2026-12-26T04:45:39.000Z [INFO] export_archive: Checksum verification block 37/37 ok
+2026-12-26T04:45:40.000Z [INFO] export_archive: Copying archive to NFS mount /mnt/batch_exports/reg_export_20261226.csv
+2026-12-26T04:45:41.000Z [ERROR] stderr: PermissionError: [Errno 13] Permission denied: '/mnt/batch_exports/reg_export_20261226.csv'
+2026-12-26T04:45:42.000Z [ERROR] export_archive: Mount /mnt/batch_exports/ owned by root:finance_ro mode=0750; user export_svc lacks write permission
+2026-12-26T04:45:43.000Z [INFO] export_archive: Local staging file preserved at /tmp/reg_export_20261226.csv
+2026-12-26T04:45:44.000Z [ERROR] export_archive: Archive copy aborted due to POSIX/NFS access control failure
+2026-12-26T04:45:45.000Z [INFO] tidal-agent: Raising event trigger JOB_COMPLETED_ABNORMALLY severity=P2
+2026-12-26T04:45:46.000Z [ERROR] tidal-agent: Child exited with exit_code=13
+2026-12-26T04:45:47.000Z [INFO] tidal-agent: JOB_EXPORT_ARCHIVE run_id=RUN_011 status=COMPLETED_ABNORMALLY
+2026-12-26T04:45:48.000Z [INFO] tidal-agent: Log stream finalized
+2026-12-26T04:45:49.000Z [INFO] tidal-agent: Permissions ticket template queued

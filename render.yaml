@@ -1,0 +1,53 @@
+# Render Blueprint for Tidal RCA FastAPI Backend (Free Web Service)
+# NOTE: Do NOT provision Render Free Postgres (30-day expiry).
+# Use Neon Serverless Postgres Free Tier for POSTGRES_ADMIN_URL, POSTGRES_RO_URL, and CHECKPOINT_DB_URL.
+
+services:
+  - type: web
+    name: tidal-rca-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: AUTO_SEED_ON_STARTUP
+        value: "true"
+      - key: LANGGRAPH_STRICT_MSGPACK
+        value: "true"
+      - key: MCP_TRANSPORT
+        value: "stdio"
+      - key: MCP_SERVER_SCRIPT
+        value: "/app/sandbox/mcp_server.py"
+      - key: SANDBOX_LOGS_DIR
+        value: "/app/sandbox/sandbox_logs"
+      - key: LLM_MODEL
+        value: "google_genai:gemini-3.5-flash-lite"
+      - key: EVAL_JUDGE_MODEL
+        value: "openai:gpt-4.1-mini"
+      - key: MAX_TOOL_CALLS
+        value: "8"
+      - key: MAX_DEEP_DIVE_LOOPS
+        value: "3"
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.75"
+      - key: LANGFUSE_BASE_URL
+        value: "https://us.cloud.langfuse.com"
+      - key: LANGFUSE_ENABLED
+        value: "false"
+      # Secrets configured in Render dashboard (never committed)
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: POSTGRES_ADMIN_URL
+        sync: false
+      - key: POSTGRES_RO_URL
+        sync: false
+      - key: CHECKPOINT_DB_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
