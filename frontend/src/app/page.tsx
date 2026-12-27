@@ -51,6 +51,8 @@ export default function HomePage() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthWaking, setHealthWaking] = useState(true);
   const [healthSlow, setHealthSlow] = useState(false);
+  const [wakeElapsedSec, setWakeElapsedSec] = useState(0);
+  const [connectAttempt, setConnectAttempt] = useState(0);
 
   const [scenarios, setScenarios] = useState<ScenarioItem[]>([]);
   const [selectedRunId, setSelectedRunId] = useState<string>("");
@@ -102,39 +104,66 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+    const startedAt = Date.now();
+    const MAX_WAKE_MS = 90_000;
+
+    setHealthWaking(true);
+    setWakeElapsedSec(0);
+
     const slowTimer = setTimeout(() => {
       if (active) setHealthSlow(true);
-    }, 2500);
+    }, 1500);
 
-    getHealth()
-      .then((h) => {
-        if (!active) return;
-        setHealth(h);
-        setHealthWaking(false);
-        setHealthSlow(false);
-        clearTimeout(slowTimer);
-      })
-      .catch(() => {
-        if (!active) return;
-        setHealthWaking(false);
-      });
+    const tickTimer = setInterval(() => {
+      if (active) {
+        setWakeElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
+      }
+    }, 1000);
 
-    getScenarios()
-      .then((list) => {
-        if (!active) return;
-        setScenarios(list);
-        if (list.length > 0) setSelectedRunId(list[0].run_id);
-      })
-      .catch(() => {});
+    const loadAppData = () => {
+      getScenarios()
+        .then((list) => {
+          if (!active) return;
+          setScenarios(list);
+          setSelectedRunId((prev) => prev || (list.length > 0 ? list[0].run_id : ""));
+        })
+        .catch(() => {});
+      void refreshAudit();
+      void refreshEvals();
+    };
 
-    void refreshAudit();
-    void refreshEvals();
+    const pollHealth = () => {
+      getHealth()
+        .then((h) => {
+          if (!active) return;
+          setHealth(h);
+          setHealthWaking(false);
+          setHealthSlow(false);
+          clearTimeout(slowTimer);
+          clearInterval(tickTimer);
+          loadAppData();
+        })
+        .catch(() => {
+          if (!active) return;
+          if (Date.now() - startedAt < MAX_WAKE_MS) {
+            retryTimer = setTimeout(pollHealth, 3000);
+          } else {
+            setHealthWaking(false);
+            clearInterval(tickTimer);
+          }
+        });
+    };
+
+    pollHealth();
 
     return () => {
       active = false;
       clearTimeout(slowTimer);
+      clearInterval(tickTimer);
+      if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [refreshAudit, refreshEvals]);
+  }, [connectAttempt, refreshAudit, refreshEvals]);
 
   const selectedScenario = scenarios.find((s) => s.run_id === selectedRunId) ?? null;
 
@@ -348,22 +377,29 @@ export default function HomePage() {
                     : "border-red-500/30 bg-red-500/10 text-red-300"
               }`}
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  health?.status === "ok"
-                    ? "bg-emerald-400"
-                    : healthWaking
-                      ? "animate-pulse bg-amber-400"
-                      : "bg-red-400"
-                }`}
-              />
+              {health?.status === "ok" ? (
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              ) : healthWaking ? (
+                <Loader2 className="h-3 w-3 animate-spin text-amber-400" />
+              ) : (
+                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+              )}
               {health?.status === "ok"
                 ? `Online • ${health.scenarios_count} scenarios`
                 : healthWaking && healthSlow
-                  ? "Waking up free-tier backend (~30–60s)..."
+                  ? `Cold boot (${wakeElapsedSec}s)...`
                   : healthWaking
                     ? "Connecting..."
                     : "Backend Offline"}
+              {!healthWaking && !health && (
+                <button
+                  type="button"
+                  onClick={() => setConnectAttempt((n) => n + 1)}
+                  className="ml-1 underline hover:text-red-200"
+                >
+                  Retry
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -402,6 +438,20 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-[1600px] p-4 sm:p-6">
+        {healthWaking && healthSlow && (
+          <div className="mb-4 flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-950/35 px-4 py-3 text-xs text-amber-200">
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-amber-400" />
+            <div>
+              <p className="font-semibold">
+                Waking up backend server ({wakeElapsedSec}s elapsed)
+              </p>
+              <p className="mt-0.5 text-[11px] text-amber-200/80">
+                Free-tier hosting spins down after inactivity (~30–60s cold boot). Scenarios, DAG lineage, and audit logs will load automatically once online.
+              </p>
+            </div>
+          </div>
+        )}
+
         {streamError && (
           <div className="mb-4 rounded-xl border border-red-500/30 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
             {streamError}
