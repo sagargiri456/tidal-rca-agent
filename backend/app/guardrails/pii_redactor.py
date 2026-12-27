@@ -69,6 +69,26 @@ def _get_presidio_engines() -> tuple[Any, Any, Any] | None:
             return None
         _presidio_initialized = True
         try:
+            import os
+
+            if os.getenv("PRESIDIO_ENABLED", "auto").strip().lower() in (
+                "0",
+                "false",
+                "no",
+                "off",
+            ):
+                logger.info("PRESIDIO_ENABLED=false; using deterministic secret/PII regexes.")
+                return None
+
+            import spacy
+
+            # Never trigger a runtime ~382MB spaCy download (fails without pip & OOMs small containers).
+            if not spacy.util.is_package("en_core_web_lg"):
+                logger.warning(
+                    "spaCy model 'en_core_web_lg' is not installed; falling back to deterministic PII regexes."
+                )
+                return None
+
             from presidio_analyzer import AnalyzerEngine
             from presidio_anonymizer import AnonymizerEngine
             from presidio_anonymizer.entities import OperatorConfig
@@ -80,7 +100,7 @@ def _get_presidio_engines() -> tuple[Any, Any, Any] | None:
             _anonymizer = AnonymizerEngine()
             _operator_config_cls = OperatorConfig
             return _analyzer, _anonymizer, _operator_config_cls
-        except Exception as exc:
+        except (Exception, SystemExit) as exc:
             logger.warning(
                 "Presidio/spaCy unavailable (%s); falling back to deterministic PII regexes.",
                 exc,
