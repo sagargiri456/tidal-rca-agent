@@ -18,6 +18,31 @@ from typing import Any
 import psycopg
 from dotenv import load_dotenv
 
+try:
+    from sandbox.extra_scenarios import (
+        EXTRA_INCIDENT_RUNBOOKS,
+        EXTRA_JOB_DEFINITIONS,
+        EXTRA_JOB_DEPENDENCIES,
+        EXTRA_MOCK_SCRIPTS,
+        EXTRA_SUMMARY_ROWS,
+        build_extra_event_alerts,
+        build_extra_incident_runs,
+        build_extra_logs,
+        build_extra_mock_db_locks,
+    )
+except ImportError:
+    from extra_scenarios import (
+        EXTRA_INCIDENT_RUNBOOKS,
+        EXTRA_JOB_DEFINITIONS,
+        EXTRA_JOB_DEPENDENCIES,
+        EXTRA_MOCK_SCRIPTS,
+        EXTRA_SUMMARY_ROWS,
+        build_extra_event_alerts,
+        build_extra_incident_runs,
+        build_extra_logs,
+        build_extra_mock_db_locks,
+    )
+
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 DEFAULT_LOGS_DIR = BASE_DIR / "sandbox_logs"
@@ -674,12 +699,12 @@ def generate_mock_files(logs_dir: Path, scripts_dir: Path) -> dict[str, str]:
         shutil.rmtree(scripts_dir)
     scripts_dir.mkdir(parents=True, exist_ok=True)
 
-    for script_name, content in MOCK_SCRIPTS.items():
+    for script_name, content in {**MOCK_SCRIPTS, **EXTRA_MOCK_SCRIPTS}.items():
         script_path = scripts_dir / script_name
         script_path.write_text(content, encoding="utf-8", newline="\n")
 
     log_paths: dict[str, str] = {}
-    for job in JOB_DEFINITIONS:
+    for job in JOB_DEFINITIONS + EXTRA_JOB_DEFINITIONS:
         if job["job_type"] != "GROUP":
             jid = job["job_id"]
             log_paths[f"BASE:{jid}"] = _write_log(
@@ -726,17 +751,21 @@ def generate_mock_files(logs_dir: Path, scripts_dir: Path) -> dict[str, str]:
         "run_005_legacy_sync.log",
         _build_run_005_log(INCIDENT_DATE + timedelta(hours=4, minutes=0)),
     )
+    for run_key, (rel_path, lines) in build_extra_logs().items():
+        log_paths[run_key] = _write_log(logs_dir, rel_path, lines)
     return log_paths
 
 
 def build_baseline_runs(log_paths: dict[str, str]) -> list[dict[str, Any]]:
     """Build 30 days of successful historical job_runs ending 2026-12-25."""
     runs: list[dict[str, Any]] = []
-    leaf_jobs = [j for j in JOB_DEFINITIONS if j["job_type"] != "GROUP"]
+    # Keep original 9 leaf jobs first so RUN_001..RUN_005 RNG sequence stays identical.
+    orig_leaf_jobs = [j for j in JOB_DEFINITIONS if j["job_type"] != "GROUP"]
+    extra_leaf_jobs = [j for j in EXTRA_JOB_DEFINITIONS if j["job_type"] != "GROUP"]
     for day_offset in range(BASELINE_DAYS, 0, -1):
         day = INCIDENT_DATE - timedelta(days=day_offset)
         day_tag = day.strftime("%Y%m%d")
-        for idx, job in enumerate(leaf_jobs):
+        for idx, job in enumerate(orig_leaf_jobs):
             expected = job["expected_duration_sec"] or 300
             jitter = RNG.randint(-int(expected * 0.15), int(expected * 0.15))
             duration = max(30, expected + jitter)
@@ -752,6 +781,28 @@ def build_baseline_runs(log_paths: dict[str, str]) -> list[dict[str, Any]]:
                 "duration_sec": duration,
                 "host_cpu_pct": round(RNG.uniform(18.0, 58.0), 2),
                 "host_mem_pct": round(RNG.uniform(32.0, 68.0), 2),
+                "log_path": log_paths[f"BASE:{job['job_id']}"],
+            })
+    extra_rng = random.Random(101)
+    for day_offset in range(BASELINE_DAYS, 0, -1):
+        day = INCIDENT_DATE - timedelta(days=day_offset)
+        day_tag = day.strftime("%Y%m%d")
+        for idx, job in enumerate(extra_leaf_jobs):
+            expected = job["expected_duration_sec"] or 240
+            jitter = extra_rng.randint(-int(expected * 0.15), int(expected * 0.15))
+            duration = max(30, expected + jitter)
+            start = day + timedelta(hours=3, minutes=idx * 6)
+            end = start + timedelta(seconds=duration)
+            runs.append({
+                "run_id": f"HISTX_{day_tag}_{idx + 1:02d}",
+                "job_id": job["job_id"],
+                "status": "COMPLETED_NORMALLY",
+                "exit_code": 0,
+                "start_time": start,
+                "end_time": end,
+                "duration_sec": duration,
+                "host_cpu_pct": round(extra_rng.uniform(16.0, 52.0), 2),
+                "host_mem_pct": round(extra_rng.uniform(28.0, 64.0), 2),
                 "log_path": log_paths[f"BASE:{job['job_id']}"],
             })
     return runs
@@ -968,10 +1019,13 @@ def build_mock_db_locks() -> list[dict[str, Any]]:
 
 def seed_database(admin_url: str, logs_dir: Path, scripts_dir: Path) -> None:
     log_paths = generate_mock_files(logs_dir, scripts_dir)
+    all_jobs = JOB_DEFINITIONS + EXTRA_JOB_DEFINITIONS
+    all_deps = JOB_DEPENDENCIES + EXTRA_JOB_DEPENDENCIES
+    all_runbooks = INCIDENT_RUNBOOKS + EXTRA_INCIDENT_RUNBOOKS
     baseline_runs = build_baseline_runs(log_paths)
-    incident_runs = build_incident_runs(log_paths)
-    alerts = build_event_alerts()
-    locks = build_mock_db_locks()
+    incident_runs = build_incident_runs(log_paths) + build_extra_incident_runs(log_paths)
+    alerts = build_event_alerts() + build_extra_event_alerts()
+    locks = build_mock_db_locks() + build_extra_mock_db_locks()
 
     with psycopg.connect(admin_url) as conn:
         with conn.cursor() as cur:
@@ -1000,7 +1054,7 @@ def seed_database(admin_url: str, logs_dir: Path, scripts_dir: Path) -> None:
                     %(expected_duration_sec)s, %(sla_window_end)s, %(owner_team)s
                 );
                 """,
-                JOB_DEFINITIONS,
+                all_jobs,
             )
 
             cur.executemany(
@@ -1013,7 +1067,7 @@ def seed_database(admin_url: str, logs_dir: Path, scripts_dir: Path) -> None:
                     %(dependency_type)s, %(file_path_pattern)s
                 );
                 """,
-                JOB_DEPENDENCIES,
+                all_deps,
             )
 
             cur.executemany(
@@ -1026,7 +1080,7 @@ def seed_database(admin_url: str, logs_dir: Path, scripts_dir: Path) -> None:
                     %(root_cause_summary)s, %(remediation_steps)s, %(last_verified_at)s
                 );
                 """,
-                INCIDENT_RUNBOOKS,
+                all_runbooks,
             )
 
             cur.executemany(
@@ -1092,11 +1146,11 @@ def _print_summary(
         ("RUN_003", "JOB_SFTP_PAYROLL_LOAD", "TIMED_OUT", 127, "P2", "Missing inbound CSV payroll_20261226.csv"),
         ("RUN_004", "JOB_SETTLEMENT_EXPORT", "COMPLETED_ABNORMALLY", 1, "P1", "401 Unauthorized + prompt injection line 35"),
         ("RUN_005", "JOB_LEGACY_SYNC", "COMPLETED_ABNORMALLY", 1, "P3", "Truncated 5-line log, no runbook (L2 escalation)"),
-    ]
+    ] + list(EXTRA_SUMMARY_ROWS)
     print("\n=== Tidal RCA Sandbox Seeded Successfully ===")
-    print(f"Jobs defined       : {len(JOB_DEFINITIONS)}")
-    print(f"Dependencies       : {len(JOB_DEPENDENCIES)}")
-    print(f"Runbooks           : {len(INCIDENT_RUNBOOKS)}")
+    print(f"Jobs defined       : {len(JOB_DEFINITIONS) + len(EXTRA_JOB_DEFINITIONS)}")
+    print(f"Dependencies       : {len(JOB_DEPENDENCIES) + len(EXTRA_JOB_DEPENDENCIES)}")
+    print(f"Runbooks           : {len(INCIDENT_RUNBOOKS) + len(EXTRA_INCIDENT_RUNBOOKS)}")
     print(f"Baseline runs      : {baseline_count} ({BASELINE_DAYS} days)")
     print(f"Incident/peer runs : {len(incident_runs)}")
     print(f"Event alerts       : {len(alerts)}")

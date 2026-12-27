@@ -1,0 +1,170 @@
+name: Tidal RCA CI & Evals
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Evaluation suite to run"
+        required: false
+        default: "smoke"
+        type: choice
+        options:
+          - smoke
+          - full
+
+jobs:
+  deterministic-checks:
+    name: Deterministic Guardrail & Eval Infra Checks ($0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen
+
+      - name: Run deterministic pytest suite
+        run: uv run pytest backend/tests/test_guardrails.py evals/test_eval_infra.py -v
+
+  llm-evals:
+    name: Live LLM & DeepEval Regression Gate
+    needs: deterministic-checks
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_LLM_EVALS != 'false' }}
+    permissions:
+      contents: read
+      pull-requests: write
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: tidal_sandbox
+          POSTGRES_USER: tidal_admin
+          POSTGRES_PASSWORD: tidal_admin_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tidal_admin -d tidal_sandbox"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      POSTGRES_ADMIN_URL: postgresql://tidal_admin:tidal_admin_pass@localhost:5432/tidal_sandbox
+      POSTGRES_RO_URL: postgresql://tidal_agent_ro:tidal_ro_pass@localhost:5432/tidal_sandbox
+      CHECKPOINT_DB_URL: postgresql://tidal_admin:tidal_admin_pass@localhost:5432/tidal_sandbox
+      SANDBOX_LOGS_DIR: ./sandbox/sandbox_logs
+      MCP_TRANSPORT: stdio
+      MCP_SERVER_SCRIPT: ./sandbox/mcp_server.py
+      LANGGRAPH_STRICT_MSGPACK: "true"
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_BASE_URL || 'https://us.cloud.langfuse.com' }}
+      LANGFUSE_ENABLED: ${{ secrets.LANGFUSE_PUBLIC_KEY != '' && 'true' || 'false' }}
+
+    steps:
+      - name: Check GOOGLE_API_KEY availability (skip cleanly for fork PRs)
+        id: check_key
+        run: |
+          if [ -z "${{ secrets.GOOGLE_API_KEY }}" ]; then
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            echo "GOOGLE_API_KEY secret not available; skipping live LLM evals."
+          else
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.check_key.outputs.has_key == 'true'
+
+      - name: Set up uv
+        if: steps.check_key.outputs.has_key == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.12
+        if: steps.check_key.outputs.has_key == 'true'
+        run: uv python install 3.12
+
+      - name: Sync dependencies (frozen)
+        if: steps.check_key.outputs.has_key == 'true'
+        run: uv sync --frozen
+
+      - name: Apply schema.sql and seed 15 deterministic scenarios
+        if: steps.check_key.outputs.has_key == 'true'
+        run: |
+          uv run python - <<'PY'
+          import os, pathlib, psycopg
+          sql = pathlib.Path("sandbox/schema.sql").read_text(encoding="utf-8")
+          with psycopg.connect(os.environ["POSTGRES_ADMIN_URL"]) as conn:
+              conn.execute(sql)
+          PY
+          uv run python sandbox/seed_incidents.py
+          uv run python sandbox/verify_phase1.py
+
+      - name: Run eval suite
+        if: steps.check_key.outputs.has_key == 'true'
+        run: |
+          uv run python evals/run_evals.py \
+            --suite "${{ inputs.suite || 'smoke' }}" \
+            --output evals/results/latest_eval.json \
+            --markdown-summary evals/results/latest_summary.md
+
+      - name: Append summary to GitHub Step Summary
+        if: always() && steps.check_key.outputs.has_key == 'true'
+        run: |
+          if [ -f evals/results/latest_summary.md ]; then
+            cat evals/results/latest_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload eval artifacts
+        if: always() && steps.check_key.outputs.has_key == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tidal-rca-eval-results-${{ inputs.suite || 'smoke' }}
+          path: evals/results/*
+
+      - name: Comment eval summary on PR
+        if: always() && github.event_name == 'pull_request' && steps.check_key.outputs.has_key == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const summaryPath = 'evals/results/latest_summary.md';
+            if (!fs.existsSync(summaryPath)) return;
+            const body = fs.readFileSync(summaryPath, 'utf8');
+            const marker = '## Tidal RCA Evaluation Summary';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body && c.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }

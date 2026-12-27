@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import time
+import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -11,8 +13,10 @@ from typing import Any, Literal, Optional
 
 import psycopg
 from dotenv import load_dotenv
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.outputs import LLMResult
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
@@ -26,6 +30,7 @@ from backend.app.agent.prompts import HYPOTHESIS_SYSTEM_PROMPT, SYNTHESIS_SYSTEM
 from backend.app.agent.state import AgentState
 from backend.app.guardrails.citation_verifier import verify_citations
 from backend.app.guardrails.pii_redactor import redact_secrets_and_pii
+from backend.app.observability import get_langfuse_callback
 from backend.app.schemas import GuardrailEvent, HumanDecision, ProposedRemediation, RCAReport
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -762,3 +767,190 @@ async def build_graph(
     workflow.add_edge("hitl_approval_gate", END)
 
     return workflow.compile(checkpointer=checkpointer)
+
+
+class _TokenUsageCallback(BaseCallbackHandler):
+    """Lightweight callback accumulating input/output tokens across LLM calls."""
+
+    def __init__(self) -> None:
+        self.input_tokens = 0
+        self.output_tokens = 0
+
+    def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
+        llm_output = response.llm_output or {}
+        usage = llm_output.get("token_usage") or llm_output.get("usage_metadata") or {}
+        if usage:
+            self.input_tokens += int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
+            self.output_tokens += int(
+                usage.get("completion_tokens") or usage.get("output_tokens") or 0
+            )
+            return
+
+        for gen_list in response.generations or []:
+            for gen in gen_list:
+                msg = getattr(gen, "message", None)
+                meta = getattr(msg, "usage_metadata", None) if msg is not None else None
+                if isinstance(meta, dict):
+                    self.input_tokens += int(meta.get("input_tokens") or 0)
+                    self.output_tokens += int(meta.get("output_tokens") or 0)
+
+
+def _extract_tool_calls_from_trace(trace_steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Derive standardized [{name, args, status}] trajectory list from graph trace_steps."""
+    calls: list[dict[str, Any]] = []
+    last_router: dict[str, Any] = {}
+    for step in trace_steps:
+        node = step.get("node")
+        if node == "triage_scope":
+            calls.append(
+                {
+                    "name": "get_job_run",
+                    "args": {"run_id": step.get("run_id")},
+                    "status": "ok" if step.get("found") else "not_found",
+                }
+            )
+        elif node == "dependency_and_load" and not step.get("skipped"):
+            calls.append(
+                {
+                    "name": "get_upstream_dag",
+                    "args": {"job_id": step.get("job_id")},
+                    "status": "ok",
+                }
+            )
+        elif node == "log_parser" and not step.get("skipped"):
+            calls.append(
+                {
+                    "name": "read_job_log",
+                    "args": {"log_path": step.get("log_path")},
+                    "status": "ok",
+                }
+            )
+            if int(step.get("logs_included") or 1) > 1:
+                calls.append(
+                    {
+                        "name": "read_job_log",
+                        "args": {"log_path": "upstream_parent_log"},
+                        "status": "ok",
+                    }
+                )
+        elif node == "hypothesis_router":
+            last_router = step
+        elif node == "deep_dive_tools":
+            action = step.get("action")
+            if action == "deep_dive_sql":
+                calls.append(
+                    {
+                        "name": "run_readonly_sql",
+                        "args": {"query": last_router.get("sql_query")},
+                        "status": "blocked" if step.get("sql_blocked") else "ok",
+                    }
+                )
+            elif action == "deep_dive_runbook":
+                calls.append(
+                    {
+                        "name": "search_runbooks",
+                        "args": {"error_signature": step.get("signature")},
+                        "status": "ok",
+                    }
+                )
+    return calls
+
+
+async def run_investigation(
+    run_id: str,
+    thread_id: str | None = None,
+    callbacks: list[Any] | None = None,
+    metadata: dict[str, Any] | None = None,
+    *,
+    graph: Any = None,
+    toolbox: TidalMCPToolbox | None = None,
+    llm: BaseChatModel | None = None,
+) -> dict[str, Any]:
+    """Execute one bounded RCA investigation with latency, token/cost, and Langfuse tracking."""
+    load_dotenv(PROJECT_ROOT / ".env")
+    active_thread_id = thread_id or f"inv-{run_id}-{uuid.uuid4().hex[:8]}"
+
+    token_cb = _TokenUsageCallback()
+    lf_callbacks, lf_metadata = get_langfuse_callback(
+        trace_name="tidal-rca-investigation",
+        session_id=active_thread_id,
+        tags=["phase3", run_id],
+    )
+
+    merged_callbacks = [token_cb, *lf_callbacks, *(callbacks or [])]
+    merged_metadata = {**lf_metadata, **(metadata or {})}
+    cfg: dict[str, Any] = {
+        **default_run_config(active_thread_id),
+        "callbacks": merged_callbacks,
+        "metadata": merged_metadata,
+    }
+
+    init_state: AgentState = {
+        "run_id": run_id,
+        "job_id": None,
+        "trigger_type": None,
+        "job_run": None,
+        "dag_info": None,
+        "log_path": None,
+        "raw_log_lines": [],
+        "sanitized_log_context": "",
+        "db_evidence": [],
+        "runbook_matches": [],
+        "deep_dive_count": 0,
+        "tool_calls_count": 0,
+        "injection_detected": False,
+        "guardrail_events": [],
+        "rca_report": None,
+        "proposed_remediation": None,
+        "remediation_status": None,
+        "human_feedback": None,
+        "next_action": None,
+        "trace_steps": [],
+    }
+
+    t0 = time.perf_counter()
+    if graph is not None:
+        result = await graph.ainvoke(init_state, config=cfg)
+    else:
+        checkpoint_url = _get_checkpoint_db_url()
+        async with create_postgres_checkpointer(checkpoint_url) as checkpointer:
+            compiled = await build_graph(
+                checkpointer=checkpointer,
+                toolbox=toolbox,
+                llm=llm,
+                checkpoint_db_url=checkpoint_url,
+            )
+            result = await compiled.ainvoke(init_state, config=cfg)
+    latency_sec = round(time.perf_counter() - t0, 4)
+
+    input_rate = _get_float_env("INPUT_COST_PER_1M", 0.30)
+    output_rate = _get_float_env("OUTPUT_COST_PER_1M", 2.50)
+    estimated_cost_usd = round(
+        (token_cb.input_tokens / 1_000_000.0) * input_rate
+        + (token_cb.output_tokens / 1_000_000.0) * output_rate,
+        8,
+    )
+
+    trace_steps = list(result.get("trace_steps") or [])
+    trace_id = None
+    for cb in lf_callbacks:
+        tid = getattr(cb, "last_trace_id", None)
+        if tid:
+            trace_id = str(tid)
+            break
+
+    return {
+        "run_id": run_id,
+        "thread_id": active_thread_id,
+        "trace_id": trace_id,
+        "report": result.get("rca_report"),
+        "trace_steps": trace_steps,
+        "tool_calls_made": _extract_tool_calls_from_trace(trace_steps),
+        "guardrail_events": list(result.get("guardrail_events") or []),
+        "paused_for_hitl": "__interrupt__" in result,
+        "remediation_status": result.get("remediation_status"),
+        "latency_sec": latency_sec,
+        "input_tokens": token_cb.input_tokens,
+        "output_tokens": token_cb.output_tokens,
+        "estimated_cost_usd": estimated_cost_usd,
+    }

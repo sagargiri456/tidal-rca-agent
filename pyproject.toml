@@ -26,3 +26,10 @@ dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "smoke: core 5-scenario LLM evaluation suite (RUN_001..RUN_005)",
+    "full: complete 15-scenario LLM evaluation suite (RUN_001..RUN_015)",
+]
