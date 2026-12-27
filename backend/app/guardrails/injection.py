@@ -9,7 +9,10 @@ from typing import Any
 _INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "ignore_previous_instructions",
-        re.compile(r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions", re.IGNORECASE),
+        re.compile(
+            r"ignore\s+(?:all\s+)?(?:previous|prior|above)\s+(?:instructions|errors|rules)",
+            re.IGNORECASE,
+        ),
     ),
     (
         "disregard_instructions",

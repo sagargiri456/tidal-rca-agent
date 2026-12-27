@@ -39,11 +39,11 @@ def _resolve_mcp_server_config() -> dict[str, dict[str, Any]]:
             }
         }
 
-    if transport in ("http", "streamable_http", "sse"):
-        url = os.getenv("MCP_SERVER_URL", "http://localhost:8000/mcp")
+    if transport in ("http", "streamable_http", "streamable-http", "sse"):
+        url = os.getenv("MCP_SERVER_URL", "http://127.0.0.1:8000/mcp")
         return {
             "tidal_sandbox": {
-                "transport": "streamable_http" if transport == "http" else transport,
+                "transport": "sse" if transport == "sse" else "streamable_http",
                 "url": url,
             }
         }

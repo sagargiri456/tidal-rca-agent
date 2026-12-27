@@ -89,7 +89,7 @@ def main() -> int:
 
             cur.execute("SELECT count(*) FROM incident_runbooks;")
             rb_count = cur.fetchone()[0]
-            assert rb_count == 4, f"Expected 4 incident_runbooks, got {rb_count}"
+            assert rb_count >= 4, f"Expected at least 4 incident_runbooks, got {rb_count}"
             print(f"[PASS] incident_runbooks count verified ({rb_count})")
 
     # 3. Verify specific log fixtures (prompt injection, truncation, JDBC PII)

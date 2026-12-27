@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import selectors
 import sys
 import uuid
 from pathlib import Path
@@ -218,4 +219,20 @@ async def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.platform == "win32":
+        load_dotenv(PROJECT_ROOT / ".env")
+        if os.getenv("MCP_TRANSPORT", "stdio").strip().lower() == "stdio":
+            print(
+                "NOTE: On Windows, set MCP_TRANSPORT=http and start sandbox/mcp_server.py "
+                "in another terminal to avoid the ProactorEventLoop/SelectorEventLoop conflict.",
+                file=sys.stderr,
+            )
+        raise SystemExit(
+            asyncio.run(
+                main(),
+                loop_factory=lambda: asyncio.SelectorEventLoop(
+                    selectors.SelectSelector()
+                ),
+            )
+        )
     raise SystemExit(asyncio.run(main()))
